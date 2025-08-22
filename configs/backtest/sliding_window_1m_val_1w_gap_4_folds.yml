@@ -1,0 +1,16 @@
+# @package _global_
+# configs/base.yml などを継承・上書きする想定
+
+# バックテスト戦略に関する設定
+backtest_strategy:
+  name: "sliding_window"
+  params:
+    date_col: "date" # 時間の基準となるカラム名
+    n_splits: 4  # foldの数
+    val_period: "3mo" # 検証期間の長さ (Polarsの期間表現: 1mo, 2w, 3d, etc.)
+    gap_period: "3mo" # 訓練と検証の間のギャップ期間
+    test_period: "3mo" # (任意) テスト期間
+    backtest_end_date: "2024-06-30" # バックテスト全体の終了日（この日付から逆算して各foldが作られる）
+
+# この設定ファイルを使う際のMLflowのExperiment名
+experiment_name: "CashFlowForecasting_SlidingWindow_3M_Val"
